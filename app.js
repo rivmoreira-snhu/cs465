@@ -1,25 +1,31 @@
 const express = require('express');
 const path = require('path');
-const hbs = require('hbs');
+const exphbs = require('express-handlebars');
 
 const app = express();
 
-// Set view engine to HBS
+// Configure express-handlebars
+app.engine('hbs', exphbs.engine({
+  extname: 'hbs',
+  defaultLayout: 'layout',
+  layoutsDir: path.join(__dirname, 'app_server', 'views', 'layouts'),
+  partialsDir: path.join(__dirname, 'app_server', 'views', 'partials')
+}));
+
 app.set('view engine', 'hbs');
 app.set('views', path.join(__dirname, 'app_server', 'views'));
-hbs.registerPartials(path.join(__dirname, 'app_server', 'views/partials'));
 
-// Serve static files 
+// Static files
 app.use(express.static(path.join(__dirname, 'public')));
 
-
-// Import routers
+// Routers
 const travelerRouter = require('./app_server/routes/index');
 const travelRouter = require('./app_server/routes/travel');
+
 app.use('/', travelerRouter);
 app.use('/travel', travelRouter);
 
-// Start server
+// Start
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
   console.log(`App is up! Server is running on http://localhost:${port}`);
