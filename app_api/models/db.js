@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const dbURL = 'mongodb://localhost/travlr';
 
-mongoose.connect(dbURL, { useNewUrlParser: true, useUnifiedTopology: true });
+mongoose.connect(dbURL);
 
 mongoose.connection.on('connected', () => {
   console.log(`Mongoose connected to ${dbURL}`);

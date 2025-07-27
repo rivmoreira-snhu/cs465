@@ -1,20 +1,24 @@
 [
   {
+    "code": "GALRIF",
     "name": "Gale Reef",
+    "length": 7,
+    "start": "2025-08-01",
+    "endDate": "2025-08-08T00:00:00.000Z",
+    "resort": "Galapagos Resort",
+    "perPerson": 2299.99,
     "image": "reef1.jpg",
-    "description1": "Sed et augue lorem. In sit amet placerat arcu. Mauris volutpat ipsum ac justo mollis vel vestibulum orci gravida. Vestibulum sit amet porttitor odio. Nulla facilisi. Fusce at pretium felis.",
-    "description2": "Sed consequat libero ut turpis venenatis ut aliquam risus semper. Etiam convallis mi vel risus pretium sodales. Etiam nunc lorem ullamcorper vitae laoreet."
+    "description": "Explore the beautiful reefs of the Galapagos."
   },
   {
+    "code": "DAWREEF",
     "name": "Dawson’s Reef",
+    "length": 9,
+    "start": "2025-09-10",
+    "endDate": "2025-08-08T00:00:00.000Z",
+    "resort": "Dawson’s Resort",
+    "perPerson": 3099.99,
     "image": "reef2.jpg",
-    "description1": "Integer magna leo, posuere et dignissim vitae, porttitor at odio. Pellentesque a metus nec magna placerat volutpat. Nunc nisi mi, elementum sit amet aliquet quis, tristique quis nisl. Curabitur odio lacus, blandit ut hendrerit",
-    "description2": "vulputate, vulputate at est. Morbi aliquet viverra metus eu consectetur. In lorem dui, elementum sit amet convallis ac, tincidunt vel sapien."
-  },
-  {
-    "name": "Claire’s Reef",
-    "image": "reef3.jpg",
-    "description1": "Donec sed felis risus. Nulla facilisi. Donec a orci tellus, et auctor odio. Fusce ac orci nibh, quis semper arcu. Cras orci neque, euismod et accumsan ac, sagittis molestie lorem.",
-    "description2": "Proin odio sapien, elementum at tempor non. Vulputate eget libero. In hac habitasse platea dictumst. Integer purus justo, egestas eu consectetur eu, cursus in tortor."
+    "description": "Adventure and diving at Dawson’s Reef."
   }
 ]

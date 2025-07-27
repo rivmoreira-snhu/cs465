@@ -1,11 +1,19 @@
-const fs = require('fs');
-const path = require('path');
+const mongoose = require('mongoose');
+const Trip = mongoose.model('Trip'); // registered model
 
-module.exports.travelPage = function (req, res) {
-  const tripsPath = path.join(__dirname, '../data/trips.json');
-  const tripsData = JSON.parse(fs.readFileSync(tripsPath, 'utf8'));
-  res.render('travel', {
-    title: 'Travlr Getaways',
-    trips: tripsData
-  });
+const travelList = async (req, res) => {
+  try {
+    const trips = await Trip.find();
+    res.render('travel', {
+      title: 'Travel',
+      trips
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).send('Error retrieving trips');
+  }
+};
+
+module.exports = {
+  travelList
 };
