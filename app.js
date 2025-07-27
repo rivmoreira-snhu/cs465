@@ -4,6 +4,13 @@ const exphbs = require('express-handlebars');
 
 const app = express();
 
+// Connect to MongoDB
+require('./app_api/models/db'); 
+require('./app_api/models/travlr');
+
+const apiRouter = require('./app_api/routes/index');
+app.use('/api', apiRouter);
+
 // Configure express-handlebars
 app.engine('hbs', exphbs.engine({
   extname: 'hbs',
