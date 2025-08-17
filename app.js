@@ -3,16 +3,31 @@ const path = require('path');
 const exphbs = require('express-handlebars');
 const { allowInsecurePrototypeAccess } = require('@handlebars/allow-prototype-access');
 const Handlebars = require('handlebars');
-
+const cookieParser = require('cookie-parser');
+const adminRouter = require('./app_server/routes/admin');
 const app = express();
+
+app.use(cookieParser());
 
 // Connect to MongoDB
 require('./app_api/models/db');
 require('./app_api/models/travlr');
 
+// Parse JSON and form bodies for POST/PUT
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 // API router
 const apiRouter = require('./app_api/routes/index');
-app.use('/api', apiRouter);
+app.use(
+  '/api', 
+  (req, res, next) => {
+    res.header('Access-Control-Allow-Origin', '*');
+    res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
+    res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
+    next();
+  },
+  apiRouter);
 
 // Configure express-handlebars WITH prototype access
 app.engine('hbs', exphbs.engine({
@@ -35,6 +50,7 @@ const travelRouter = require('./app_server/routes/travel');
 
 app.use('/', travelerRouter);
 app.use('/travel', travelRouter);
+app.use('/admin', adminRouter);
 
 // Start
 const port = process.env.PORT || 3000;

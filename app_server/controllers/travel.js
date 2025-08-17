@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const Trip = mongoose.model('Trip'); // registered model
+const Trip = mongoose.model('Trip'); 
 
 const travelList = async (req, res) => {
   try {
