@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { TripDataService } from '../services/trip-data.service';
 import { Trip } from '../models/trip';
 import { TripCardComponent } from '../trip-card/trip-card.component';
+import { AdminAuthService } from '../services/admin-auth.services';
 
 @Component({
   selector: 'app-trip-listing',
@@ -14,11 +15,13 @@ import { TripCardComponent } from '../trip-card/trip-card.component';
 })
 export class TripListingComponent implements OnInit {
   trips$!: Observable<Trip[]>;
+  isLoggedIn$!: Observable<boolean>;
 
-  constructor(private tripsSvc: TripDataService, private router: Router) {}
+  constructor(private tripsSvc: TripDataService, private router: Router,private authService: AdminAuthService) {}
 
   ngOnInit(): void {
     this.trips$ = this.tripsSvc.getTrips();
+    this.isLoggedIn$ = this.authService.isLoggedIn$;
   }
 
   addTrip(): void {

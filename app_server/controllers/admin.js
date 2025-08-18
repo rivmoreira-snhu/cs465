@@ -10,12 +10,25 @@ const adminLogin = (req, res) => {
     const token = jwt.sign({ role: 'admin' }, process.env.JWT_SECRET || 'secret', {
       expiresIn: '1h'
     });
-    res.cookie('token', token, { httpOnly: true });
-    res.redirect('/admin/list');
+
+    res.json({ token });
   } else {
-    res.status(401).send('Invalid credentials');
+    res.status(401).json({ message: 'Invalid credentials' });
   }
 };
+
+const checkAdmin = (req, res) => {
+  const token = req.headers.authorization?.split(' ')[1]; 
+  if (!token) return res.status(403).json({ message: 'Missing token' });
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret');
+    res.json({ authenticated: decoded.role === 'admin' });
+  } catch (err) {
+    res.status(401).json({ message: 'Invalid token' });
+  }
+};
+
 
 const adminPage = (req, res) => {
   res.render('adminlogin', { title: 'Admin Login' });
@@ -44,4 +57,4 @@ console.log('===Received token:', token);
 };
 
 
-module.exports = { adminLogin, adminPage, adminList };
+module.exports = { adminLogin, adminPage, adminList,checkAdmin };

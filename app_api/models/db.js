@@ -1,5 +1,7 @@
 const mongoose = require('mongoose');
 const dbURL = 'mongodb://localhost/travlr';
+require('./rooms');
+
 
 mongoose.connect(dbURL);
 

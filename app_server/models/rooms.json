@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Ocean View Suite",
+    "description": "Spacious suite with balcony overlooking the ocean.",
+    "price": 220,
+    "image": "/images/rooms.jpg"
+  },
+  {
+    "name": "Garden Villa",
+    "description": "Private villa surrounded by lush gardens.",
+    "price": 180,
+    "image": "/images/rooms.jpg"
+  },
+  {
+    "name": "Budget Room",
+    "description": "Simple room for the cost-conscious traveler.",
+    "price": 90,
+    "image": "/images/rooms.jpg"
+  }
+]

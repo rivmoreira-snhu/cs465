@@ -5,13 +5,16 @@ const { allowInsecurePrototypeAccess } = require('@handlebars/allow-prototype-ac
 const Handlebars = require('handlebars');
 const cookieParser = require('cookie-parser');
 const adminRouter = require('./app_server/routes/admin');
+const cors = require('cors');
 const app = express();
+app.use(cors());
 
 app.use(cookieParser());
 
 // Connect to MongoDB
 require('./app_api/models/db');
 require('./app_api/models/travlr');
+require('./app_api/models/db');
 
 // Parse JSON and form bodies for POST/PUT
 app.use(express.json());

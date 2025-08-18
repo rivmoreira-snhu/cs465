@@ -1,0 +1,11 @@
+<h1>Our Rooms</h1>
+<div class="rooms-container">
+  {{#each rooms}}
+    <div class="room-card">
+      <img src="{{this.image}}" alt="{{this.name}}" width="300" height="200">
+      <h2>{{this.name}}</h2>
+      <p>{{this.description}}</p>
+      <p><strong>Price:</strong> ${{this.price}}/night</p>
+    </div>
+  {{/each}}
+</div>

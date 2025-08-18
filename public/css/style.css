@@ -543,3 +543,15 @@ hr {
 #connect a.googleplus:hover {
 	background-position: 0 -197px;
 }
+
+.rooms-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.room-card {
+  border: 1px solid #ccc;
+  padding: 16px;
+  width: 320px;
+}
