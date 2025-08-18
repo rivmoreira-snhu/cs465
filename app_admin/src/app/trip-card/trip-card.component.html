@@ -13,6 +13,6 @@
       <li *ngIf="trip.perPerson"><strong>Per Person:</strong> ${{ trip.perPerson }}</li>
     </ul>
 
-    <button class="btn btn-outline-secondary w-100" (click)="edit()">Edit</button>
+    <button class="btn btn-outline-secondary w-100" *ngIf="isLoggedIn$ | async" (click)="edit()">Edit</button>
   </div>
 </div>
