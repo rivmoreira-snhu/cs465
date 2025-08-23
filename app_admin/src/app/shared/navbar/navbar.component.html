@@ -1,0 +1,19 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <a routerLink="/admin" class="logo">Travlr Admin</a>
+
+      <div *ngIf="isLoggedIn$ | async" class="logout-section">
+        (<button class="logout-btn" (click)="logout()">Logout</button>)
+      </div>
+
+    <ul class="nav-links">
+      <li><a routerLink="/dashboard">Dashboard</a></li>
+      <li><a routerLink="/trips">Trips</a></li>
+      <li><a routerLink="/rooms">Rooms</a></li>
+      <li><a routerLink="/meals">Meals</a></li>
+      <li><a routerLink="/news">News</a></li>
+      <li><a routerLink="/about">About</a></li>
+      <li><a routerLink="/contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>

@@ -1,0 +1,18 @@
+<div class="card h-100 shadow-sm">
+  <img *ngIf="trip.image" [src]="'http://localhost:3000/images/' + trip.image" class="card-img-top" alt="{{ trip.name }}" />
+  <div class="card-body">
+    <h5 class="card-title mb-1">{{ trip.name }}</h5>
+    <p class="card-subtitle text-muted mb-2">{{ trip.resort }}</p>
+    <p class="card-text mb-2">{{ trip.description }}</p>
+
+    <ul class="list-unstyled small mb-3">
+      <li><strong>Code:</strong> {{ trip.code }}</li>
+      <li><strong>Length:</strong> {{ trip.length }} days</li>
+      <li><strong>Start:</strong> {{ trip.start | date:'yyyy-MM-dd' }}</li>
+      <li *ngIf="trip.endDate"><strong>End:</strong> {{ trip.endDate | date:'yyyy-MM-dd' }}</li>
+      <li *ngIf="trip.perPerson"><strong>Per Person:</strong> ${{ trip.perPerson }}</li>
+    </ul>
+
+    <button class="btn btn-outline-secondary w-100" *ngIf="isLoggedIn$ | async" (click)="edit()">Edit</button>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<h1>Available Rooms</h1>
+<div class="room-container">
+  <mat-card *ngFor="let room of rooms" class="room-card">
+    <mat-card-title>{{ room.name }}</mat-card-title>
+    <mat-card-content>
+      <p>{{ room.description }}</p>
+      <p><strong>Price:</strong> {{ room.price | currency }}</p>
+    </mat-card-content>
+  </mat-card>
+</div>

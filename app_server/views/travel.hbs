@@ -1,0 +1,14 @@
+<h1>{{title}}</h1>
+
+<div class="trip-list">
+  {{#each trips}}
+    <div class="trip">
+      <img src="/images/{{this.image}}" alt="{{this.name}}" />
+      <h2>{{this.name}}</h2>
+      <p>{{this.description}}</p>
+      <p><strong>Length:</strong> {{this.length}} days</p>
+      <p><strong>Resort:</strong> {{this.resort}}</p>
+      <p><strong>Cost:</strong> ${{this.perPerson}}</p>
+    </div>
+  {{/each}}
+</div>

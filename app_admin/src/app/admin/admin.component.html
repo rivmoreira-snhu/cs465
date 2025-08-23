@@ -1,0 +1,38 @@
+<div class="container py-5" style="max-width: 400px;">
+  <div class="card p-4 text-center">
+
+    <h3 class="mb-3">
+      {{ isLoggedIn() ? 'Welcome, Admin' : 'Admin Login' }}
+    </h3>
+
+    <!-- Dashboard message -->
+    <div *ngIf="isLoggedIn(); else loginForm">
+      <p class="mb-3">Use the sidebar to manage the site’s content.</p>
+      <button class="btn btn-outline-danger" (click)="logout()">Logout</button>
+    </div>
+
+    <!-- Login Form -->
+    <ng-template #loginForm>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="mb-3 text-start">
+          <label class="form-label">Username</label>
+          <input class="form-control" formControlName="username" />
+        </div>
+
+        <div class="mb-3 text-start">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" formControlName="password" />
+        </div>
+
+        <div class="d-grid">
+          <button class="btn btn-primary" [disabled]="loggingIn || form.invalid" type="submit">
+            {{ loggingIn ? 'Logging in...' : 'Login' }}
+          </button>
+        </div>
+
+        <div *ngIf="error" class="alert alert-danger mt-3">{{ error }}</div>
+      </form>
+    </ng-template>
+
+  </div>
+</div>

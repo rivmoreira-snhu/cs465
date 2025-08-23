@@ -1,0 +1,53 @@
+<div class="container py-4">
+  <h1 class="h3 mb-3">Edit Trip</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="row g-3">
+    <div class="col-md-3">
+      <label class="form-label">Code (read-only)</label>
+      <input class="form-control" formControlName="code" readonly>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Name *</label>
+      <input class="form-control" formControlName="name">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Length (days) *</label>
+      <input type="number" class="form-control" formControlName="length">
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Start *</label>
+      <input type="date" class="form-control" formControlName="start">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">End *</label>
+      <input type="date" class="form-control" formControlName="endDate">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Resort</label>
+      <input class="form-control" formControlName="resort">
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Per Person (USD)</label>
+      <input type="number" step="0.01" class="form-control" formControlName="perPerson">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Image filename</label>
+      <input class="form-control" formControlName="image">
+    </div>
+    <div class="col-12">
+      <label class="form-label">Description</label>
+      <textarea class="form-control" rows="3" formControlName="description"></textarea>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+      <button [disabled]="saving || form.invalid" class="btn btn-primary" type="submit">Save</button>
+      <a [routerLink]="['/trips']" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+
+    <div *ngIf="error" class="col-12">
+      <div class="alert alert-danger">{{ error }}</div>
+    </div>
+  </form>
+</div>
